@@ -1,0 +1,151 @@
+/* pages/index/index.wxss */
+.container {
+  padding-bottom: 20rpx;
+}
+
+.banner {
+  width: 100%;
+  height: 350rpx;
+  margin-bottom: 20rpx;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.banner-1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.banner-2 {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.banner-text {
+  color: white;
+  font-size: 40rpx;
+  font-weight: bold;
+  text-shadow: 2rpx 2rpx 4rpx rgba(0,0,0,0.3);
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.more {
+  font-size: 26rpx;
+  color: #999;
+  font-weight: normal;
+}
+
+/* Categories */
+.category-scroll {
+  white-space: nowrap;
+  padding: 0 20rpx 20rpx;
+}
+
+.category-item {
+  display: inline-block;
+  text-align: center;
+  margin: 0 10rpx;
+  width: 140rpx;
+}
+
+.category-icon {
+  width: 100rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 48rpx;
+  margin: 0 auto 10rpx;
+}
+
+.category-name {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* Products */
+.products {
+  background-color: #fff;
+  border-radius: 16rpx 16rpx 0 0;
+  min-height: 500rpx;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 20rpx;
+}
+
+.product-item {
+  width: 345rpx;
+  margin: 0 10rpx 20rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.08);
+}
+
+.product-image {
+  width: 100%;
+  height: 345rpx;
+  background-color: #f5f5f5;
+}
+
+.product-info {
+  padding: 20rpx;
+}
+
+.product-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-meta {
+  margin-bottom: 10rpx;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-price {
+  color: #ff4444;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.product-views {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.loading {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+}

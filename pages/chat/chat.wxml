@@ -1,0 +1,21 @@
+<!--pages/chat/chat.wxml-->
+<view class="container">
+  <scroll-view scroll-y="true" class="message-list" scroll-into-view="{{scrollToView}}">
+    <view class="message-item {{message.sender.id === currentUserId ? 'mine' : ''}}" 
+          wx:for="{{messages}}" wx:key="id" id="msg-{{index}}">
+      <image src="{{message.sender_avatar || '/images/default-avatar.png'}}" class="avatar"></image>
+      <view class="message-content">
+        <text class="sender-name">{{message.sender_name}}</text>
+        <view class="message-bubble">
+          <text wx:if="{{message.message_type === 'text'}}">{{message.content}}</text>
+          <image wx:if="{{message.message_type === 'image'}}" src="{{message.content}}" mode="widthFix" class="message-image"></image>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <input class="message-input" placeholder="输入消息..." value="{{inputText}}" bindinput="onInput" />
+    <button class="btn-send" bindtap="onSend">发送</button>
+  </view>
+</view>

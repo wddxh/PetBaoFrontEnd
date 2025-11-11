@@ -1,0 +1,37 @@
+<!--pages/order/list/list.wxml-->
+<view class="container">
+  <!-- Tabs -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="onTabChange" data-tab="all">全部</view>
+    <view class="tab {{activeTab === 'pending_payment' ? 'active' : ''}}" bindtap="onTabChange" data-tab="pending_payment">待支付</view>
+    <view class="tab {{activeTab === 'pending_shipment' ? 'active' : ''}}" bindtap="onTabChange" data-tab="pending_shipment">待发货</view>
+    <view class="tab {{activeTab === 'pending_receipt' ? 'active' : ''}}" bindtap="onTabChange" data-tab="pending_receipt">待收货</view>
+    <view class="tab {{activeTab === 'completed' ? 'active' : ''}}" bindtap="onTabChange" data-tab="completed">已完成</view>
+  </view>
+
+  <!-- Order List -->
+  <view class="order-list">
+    <view class="order-item" wx:for="{{orders}}" wx:key="id" bindtap="onOrderTap" data-id="{{item.id}}">
+      <view class="order-header">
+        <text class="order-no">订单号：{{item.order_no}}</text>
+        <text class="order-status">{{getStatusText(item.status)}}</text>
+      </view>
+      <view class="order-content">
+        <image src="{{item.product_image || '/images/placeholder.png'}}" mode="aspectFill" class="product-image"></image>
+        <view class="order-info">
+          <text class="product-title">{{item.product_title}}</text>
+          <text class="order-price">¥{{item.total_amount}}</text>
+        </view>
+      </view>
+      <view class="order-footer">
+        <text class="order-time">{{item.created_at}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view class="empty-state" wx:if="{{!loading && orders.length === 0}}">
+    <view class="empty-icon">📋</view>
+    <view class="empty-text">暂无订单</view>
+  </view>
+</view>

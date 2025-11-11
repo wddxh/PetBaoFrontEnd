@@ -1,0 +1,6 @@
+<!-- This is a placeholder file. Replace with actual images -->
+<!-- To add images to your WeChat Mini Program:
+1. Add .jpg or .png files to the /images/ directory
+2. Reference them in WXML as: src="/images/yourimage.jpg"
+3. For remote images, use full URLs: src="https://example.com/image.jpg"
+-->

@@ -1,0 +1,62 @@
+<!--pages/user/user.wxml-->
+<view class="container">
+  <!-- User Info -->
+  <view class="user-header">
+    <view class="user-info" wx:if="{{userInfo}}">
+      <image src="{{userInfo.avatar}}" class="avatar" mode="aspectFill"></image>
+      <view class="user-detail">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <text class="username">@{{userInfo.username}}</text>
+      </view>
+    </view>
+    <view class="login-box" wx:else>
+      <view class="avatar avatar-placeholder">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <button class="btn-login" bindtap="onLogin">点击登录</button>
+    </view>
+  </view>
+
+  <!-- Menu List -->
+  <view class="menu-section" wx:if="{{userInfo}}">
+    <view class="menu-title">我的交易</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onMyProducts">
+        <text class="menu-icon">📦</text>
+        <text class="menu-text">我的发布</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="onMyPurchases">
+        <text class="menu-icon">🛒</text>
+        <text class="menu-text">我的购买</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="onMySales">
+        <text class="menu-icon">💰</text>
+        <text class="menu-text">我的销售</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section" wx:if="{{userInfo}}">
+    <view class="menu-title">设置</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onEditProfile">
+        <text class="menu-icon">👤</text>
+        <text class="menu-text">编辑资料</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="onAbout">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-text">关于我们</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="onLogout">
+        <text class="menu-icon">🚪</text>
+        <text class="menu-text">退出登录</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+</view>

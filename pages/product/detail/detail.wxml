@@ -1,0 +1,56 @@
+<!--pages/product/detail/detail.wxml-->
+<view class="container">
+  <!-- Image Gallery -->
+  <view class="gallery">
+    <swiper indicator-dots="true" autoplay="false" class="swiper">
+      <swiper-item wx:for="{{product.images}}" wx:key="id">
+        <image src="{{item.image_url}}" mode="aspectFill" class="product-image"></image>
+      </swiper-item>
+      <swiper-item wx:if="{{product.images && product.images.length === 0}}">
+        <image src="/images/placeholder.png" mode="aspectFill" class="product-image"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- Product Info -->
+  <view class="product-info card">
+    <view class="price-box">
+      <text class="price">¥{{product.price}}</text>
+      <text class="views">{{product.view_count}}人浏览</text>
+    </view>
+    <view class="title">{{product.title}}</view>
+    <view class="meta">
+      <text class="tag tag-primary">{{product.species}}</text>
+      <text class="tag tag-info" wx:if="{{product.morph}}">{{product.morph}}</text>
+      <text class="tag tag-info" wx:if="{{product.sex}}">{{product.sex === 'male' ? '雄性' : product.sex === 'female' ? '雌性' : '未知'}}</text>
+      <text class="tag tag-info" wx:if="{{product.age}}">{{product.age}}</text>
+    </view>
+  </view>
+
+  <!-- Description -->
+  <view class="description card">
+    <view class="section-title">商品描述</view>
+    <text class="desc-text">{{product.description}}</text>
+  </view>
+
+  <!-- Seller Info -->
+  <view class="seller card" wx:if="{{product.seller}}">
+    <view class="section-title">卖家信息</view>
+    <view class="seller-info">
+      <image src="{{product.seller.avatar || '/images/default-avatar.png'}}" class="seller-avatar"></image>
+      <view class="seller-detail">
+        <text class="seller-name">{{product.seller.nickname}}</text>
+        <text class="seller-time">{{product.created_at}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom Actions -->
+  <view class="bottom-actions">
+    <button class="btn-contact" open-type="contact">
+      <text class="icon">💬</text>
+      <text>联系卖家</text>
+    </button>
+    <button class="btn-buy" bindtap="onBuy">立即购买</button>
+  </view>
+</view>

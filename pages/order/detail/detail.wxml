@@ -1,0 +1,75 @@
+<!--pages/order/detail/detail.wxml-->
+<view class="container">
+  <!-- Order Status -->
+  <view class="status-card card">
+    <view class="status-icon">{{getStatusIcon(order.status)}}</view>
+    <text class="status-text">{{getStatusText(order.status)}}</text>
+  </view>
+
+  <!-- Shipping Info -->
+  <view class="card" wx:if="{{order.status === 'pending_receipt' || order.status === 'completed'}}">
+    <view class="section-title">物流信息</view>
+    <view class="info-row">
+      <text class="label">物流公司：</text>
+      <text class="value">{{order.shipping_company}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">物流单号：</text>
+      <text class="value">{{order.shipping_no}}</text>
+    </view>
+  </view>
+
+  <!-- Receiver Info -->
+  <view class="card">
+    <view class="section-title">收货信息</view>
+    <view class="info-row">
+      <text class="label">收货人：</text>
+      <text class="value">{{order.receiver_name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">联系电话：</text>
+      <text class="value">{{order.receiver_phone}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">收货地址：</text>
+      <text class="value">{{order.receiver_address}}</text>
+    </view>
+  </view>
+
+  <!-- Product Info -->
+  <view class="card" wx:if="{{order.product}}">
+    <view class="section-title">商品信息</view>
+    <view class="product-info">
+      <image src="{{order.product.first_image || '/images/placeholder.png'}}" mode="aspectFill" class="product-image"></image>
+      <view class="product-detail">
+        <text class="product-title">{{order.product.title}}</text>
+        <text class="product-price">¥{{order.total_amount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Order Info -->
+  <view class="card">
+    <view class="section-title">订单信息</view>
+    <view class="info-row">
+      <text class="label">订单号：</text>
+      <text class="value">{{order.order_no}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">创建时间：</text>
+      <text class="value">{{order.created_at}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.paid_at}}">
+      <text class="label">支付时间：</text>
+      <text class="value">{{order.paid_at}}</text>
+    </view>
+  </view>
+
+  <!-- Actions -->
+  <view class="action-buttons">
+    <button class="btn-action" wx:if="{{isBuyer && order.status === 'pending_payment'}}" bindtap="onPay">立即支付</button>
+    <button class="btn-action" wx:if="{{isBuyer && order.status === 'pending_receipt'}}" bindtap="onConfirmReceipt">确认收货</button>
+    <button class="btn-action secondary" wx:if="{{isBuyer && order.status === 'pending_payment'}}" bindtap="onCancel">取消订单</button>
+    <button class="btn-action" wx:if="{{isSeller && order.status === 'pending_shipment'}}" bindtap="onShip">去发货</button>
+  </view>
+</view>

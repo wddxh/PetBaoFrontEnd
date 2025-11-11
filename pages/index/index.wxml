@@ -1,0 +1,65 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- Banner -->
+  <view class="banner">
+    <swiper indicator-dots="true" autoplay="true" interval="3000" duration="500">
+      <swiper-item>
+        <view class="banner-placeholder banner-1">
+          <text class="banner-text">爬宠交易平台</text>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <view class="banner-placeholder banner-2">
+          <text class="banner-text">担保交易 安全可靠</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- Categories -->
+  <view class="categories">
+    <view class="section-title">热门分类</view>
+    <scroll-view scroll-x="true" class="category-scroll">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}">
+        <view class="category-icon">{{item.name.substring(0, 1)}}</view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Product List -->
+  <view class="products">
+    <view class="section-title">
+      <text>最新上架</text>
+      <text class="more" bindtap="onViewMore">查看更多 ></text>
+    </view>
+    
+    <view class="product-grid">
+      <view class="product-item" wx:for="{{products}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+        <image src="{{item.first_image || '/images/placeholder.png'}}" mode="aspectFill" class="product-image"></image>
+        <view class="product-info">
+          <view class="product-title">{{item.title}}</view>
+          <view class="product-meta">
+            <text class="tag tag-info">{{item.species}}</text>
+            <text class="tag tag-primary" wx:if="{{item.morph}}">{{item.morph}}</text>
+          </view>
+          <view class="product-footer">
+            <text class="product-price">¥{{item.price}}</text>
+            <text class="product-views">{{item.view_count}}人浏览</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Loading -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- Empty State -->
+  <view class="empty-state" wx:if="{{!loading && products.length === 0}}">
+    <view class="empty-icon">📦</view>
+    <view class="empty-text">暂无商品</view>
+  </view>
+</view>
