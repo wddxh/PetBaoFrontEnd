@@ -1,0 +1,124 @@
+<!--pages/product/edit/edit.wxml-->
+<wxs module="utils">
+  var joinArray = function(arr, separator) {
+    if (!arr || arr.length === 0) return '';
+    var result = '';
+    for (var i = 0; i < arr.length; i++) {
+      result += arr[i];
+      if (i < arr.length - 1) {
+        result += separator;
+      }
+    }
+    return result;
+  }
+  module.exports.joinArray = joinArray;
+</wxs>
+
+<view class="container">
+  <form bindsubmit="onSubmit" wx:if="{{product}}">
+    <view class="form-section">
+      <!-- Images -->
+      <view class="form-item">
+        <text class="label">商品图片 *</text>
+        <view class="image-upload">
+          <view class="image-item" wx:for="{{images}}" wx:key="index">
+            <image src="{{item}}" mode="aspectFill" class="preview-image"></image>
+            <view class="image-delete" bindtap="onDeleteImage" data-index="{{index}}">×</view>
+          </view>
+          <view class="upload-btn" bindtap="onChooseImage" wx:if="{{images.length < 9}}">
+            <text class="upload-icon">+</text>
+            <text class="upload-text">添加图片</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Title -->
+      <view class="form-item">
+        <text class="label">标题 *</text>
+        <input class="input" name="title" placeholder="请输入商品标题" maxlength="100" value="{{product.title}}" />
+      </view>
+
+      <!-- Category -->
+      <view class="form-item">
+        <text class="label">分类 *</text>
+        <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange" value="{{categoryIndex}}">
+          <view class="picker">
+            {{categoryIndex >= 0 ? categories[categoryIndex].name : '请选择分类'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- Species -->
+      <view class="form-item">
+        <text class="label">物种 *</text>
+        <picker mode="selector" range="{{species}}" range-key="name" bindchange="onSpeciesChange" value="{{speciesIndex}}" disabled="{{categoryIndex < 0}}">
+          <view class="picker {{categoryIndex < 0 ? 'disabled' : ''}}">
+            {{categoryIndex < 0 ? '请先选择分类' : (speciesIndex >= 0 ? species[speciesIndex].name : '请选择物种')}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- Gene Tags -->
+      <view class="form-item" wx:if="{{geneTags.length > 0}}">
+        <text class="label">基因标签</text>
+        <view class="gene-tags">
+          <view 
+            class="gene-tag {{selectedGeneTags.indexOf(item.id) > -1 ? 'selected' : ''}}" 
+            wx:for="{{geneTags}}" 
+            wx:key="id"
+            bindtap="onToggleGeneTag"
+            data-id="{{item.id}}"
+            data-name="{{item.description || item.name}}"
+            style="{{item.color ? 'border-color: ' + item.color : ''}}"
+          >
+            {{item.description || item.name}}
+          </view>
+        </view>
+        <text class="hint">点击选择基因标签（可多选）</text>
+      </view>
+
+      <!-- Morph - 显示已选基因 -->
+      <view class="form-item" wx:if="{{selectedGeneTagNames.length > 0}}">
+        <text class="label">品系/基因</text>
+        <view class="selected-tags-display">{{utils.joinArray(selectedGeneTagNames, ', ')}}</view>
+      </view>
+
+      <!-- Sex -->
+      <view class="form-item">
+        <text class="label">性别 *</text>
+        <picker mode="selector" range="{{sexOptions}}" range-key="label" bindchange="onSexChange" value="{{sexIndex}}">
+          <view class="picker">
+            {{sexIndex >= 0 ? sexOptions[sexIndex].label : '请选择性别'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- Age -->
+      <view class="form-item">
+        <text class="label">年龄</text>
+        <input class="input" name="age" placeholder="例如：3个月" value="{{product.age}}" />
+      </view>
+
+      <!-- Price -->
+      <view class="form-item">
+        <text class="label">价格 (元) *</text>
+        <input class="input" name="price" type="digit" placeholder="请输入价格" value="{{product.price}}" />
+      </view>
+
+      <!-- Description -->
+      <view class="form-item">
+        <text class="label">详细描述 *</text>
+        <textarea class="textarea" name="description" placeholder="请详细描述商品信息..." maxlength="1000" value="{{product.description}}" />
+      </view>
+    </view>
+
+    <view class="submit-section">
+      <button class="btn-submit" form-type="submit">保存修改</button>
+    </view>
+  </form>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{!product}}">
+    <text>加载中...</text>
+  </view>
+</view>

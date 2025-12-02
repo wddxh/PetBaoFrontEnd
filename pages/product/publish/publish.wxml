@@ -1,4 +1,19 @@
 <!--pages/product/publish/publish.wxml-->
+<wxs module="utils">
+  var joinArray = function(arr, separator) {
+    if (!arr || arr.length === 0) return '';
+    var result = '';
+    for (var i = 0; i < arr.length; i++) {
+      result += arr[i];
+      if (i < arr.length - 1) {
+        result += separator;
+      }
+    }
+    return result;
+  }
+  module.exports.joinArray = joinArray;
+</wxs>
+
 <view class="container">
   <form bindsubmit="onSubmit">
     <view class="form-section">
@@ -36,13 +51,36 @@
       <!-- Species -->
       <view class="form-item">
         <text class="label">物种 *</text>
-        <input class="input" name="species" placeholder="例如：豹纹守宫" />
+        <picker mode="selector" range="{{species}}" range-key="name" bindchange="onSpeciesChange" value="{{speciesIndex}}" disabled="{{categoryIndex < 0}}">
+          <view class="picker {{categoryIndex < 0 ? 'disabled' : ''}}">
+            {{categoryIndex < 0 ? '请先选择分类' : (speciesIndex >= 0 ? species[speciesIndex].name : '请选择物种')}}
+          </view>
+        </picker>
       </view>
 
-      <!-- Morph -->
-      <view class="form-item">
+      <!-- Gene Tags -->
+      <view class="form-item" wx:if="{{geneTags.length > 0}}">
+        <text class="label">基因标签</text>
+        <view class="gene-tags">
+          <view 
+            class="gene-tag {{selectedGeneTags.indexOf(item.id) > -1 ? 'selected' : ''}}" 
+            wx:for="{{geneTags}}" 
+            wx:key="id"
+            bindtap="onToggleGeneTag"
+            data-id="{{item.id}}"
+            data-name="{{item.description || item.name}}"
+            style="{{item.color ? 'border-color: ' + item.color : ''}}"
+          >
+            {{item.description || item.name}}
+          </view>
+        </view>
+        <text class="hint">点击选择基因标签（可多选）</text>
+      </view>
+
+      <!-- Morph - 显示已选基因 -->
+      <view class="form-item" wx:if="{{selectedGeneTagNames.length > 0}}">
         <text class="label">品系/基因</text>
-        <input class="input" name="morph" placeholder="例如：暴风雪" />
+        <view class="selected-tags-display">{{utils.joinArray(selectedGeneTagNames, ', ')}}</view>
       </view>
 
       <!-- Sex -->

@@ -19,8 +19,24 @@
       <text class="views">{{product.view_count}}人浏览</text>
     </view>
     <view class="title">{{product.title}}</view>
+    
+    <!-- Gene Tags - 着重展示 -->
+    <view class="gene-tags-section" wx:if="{{product.gene_tags && product.gene_tags.length > 0}}">
+      <view class="gene-tags-title">🧬 基因标签</view>
+      <view class="gene-tags-list">
+        <text 
+          class="gene-tag-item" 
+          wx:for="{{product.gene_tags}}" 
+          wx:key="id"
+          style="{{item.color ? 'border-color: ' + item.color + '; color: ' + item.color : ''}}"
+        >
+          {{item.description || item.name}}
+        </text>
+      </view>
+    </view>
+    
     <view class="meta">
-      <text class="tag tag-primary">{{product.species}}</text>
+      <text class="tag tag-primary">{{product.species_info.name || product.species}}</text>
       <text class="tag tag-info" wx:if="{{product.morph}}">{{product.morph}}</text>
       <text class="tag tag-info" wx:if="{{product.sex}}">{{product.sex === 'male' ? '雄性' : product.sex === 'female' ? '雌性' : '未知'}}</text>
       <text class="tag tag-info" wx:if="{{product.age}}">{{product.age}}</text>

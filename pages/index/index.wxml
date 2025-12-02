@@ -1,4 +1,6 @@
 <!--pages/index/index.wxml-->
+<wxs module="geneTags" src="/utils/gene-tags.wxs"></wxs>
+
 <view class="container">
   <!-- Banner -->
   <view class="banner">
@@ -19,10 +21,12 @@
   <!-- Categories -->
   <view class="categories">
     <view class="section-title">热门分类</view>
-    <scroll-view scroll-x="true" class="category-scroll">
-      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}">
-        <view class="category-icon">{{item.name.substring(0, 1)}}</view>
-        <text class="category-name">{{item.name}}</text>
+    <scroll-view scroll-x="true" class="category-scroll" show-scrollbar="{{false}}">
+      <view class="category-list">
+        <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}">
+          <view class="category-icon">{{item.name.substring(0, 1)}}</view>
+          <text class="category-name">{{item.name}}</text>
+        </view>
       </view>
     </scroll-view>
   </view>
@@ -40,8 +44,11 @@
         <view class="product-info">
           <view class="product-title">{{item.title}}</view>
           <view class="product-meta">
-            <text class="tag tag-info">{{item.species}}</text>
-            <text class="tag tag-primary" wx:if="{{item.morph}}">{{item.morph}}</text>
+            <text class="tag tag-category">{{item.category_name}}</text>
+            <text class="tag tag-info">{{item.species_name || item.species}}</text>
+            <text class="tag tag-warning" wx:if="{{item.sex && item.sex != 'unknown'}}">{{geneTags.getSexText(item.sex)}}</text>
+            <text class="tag tag-success" wx:if="{{item.age}}">{{item.age}}</text>
+            <text class="tag tag-primary" wx:if="{{item.gene_tags && item.gene_tags.length > 0}}">{{geneTags.getGeneTagsText(item.gene_tags)}}</text>
           </view>
           <view class="product-footer">
             <text class="product-price">¥{{item.price}}</text>

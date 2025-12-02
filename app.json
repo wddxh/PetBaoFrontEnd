@@ -5,6 +5,8 @@
     "pages/product/list/list",
     "pages/product/detail/detail",
     "pages/product/publish/publish",
+    "pages/product/mylist/mylist",
+    "pages/product/edit/edit",
     "pages/order/list/list",
     "pages/order/detail/detail",
     "pages/chat/chat",
@@ -45,5 +47,6 @@
     ]
   },
   "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
 }

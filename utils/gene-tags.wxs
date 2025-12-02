@@ -1,0 +1,27 @@
+// 基因标签工具函数
+var getGeneTagsText = function(geneTags) {
+  if (!geneTags || geneTags.length === 0) {
+    return ''
+  }
+  
+  var names = []
+  for (var i = 0; i < geneTags.length; i++) {
+    var tag = geneTags[i]
+    names.push(tag.description || tag.name)
+  }
+  
+  return names.join(', ')
+}
+
+// 性别显示文本
+var getSexText = function(sex) {
+  if (sex === 'male') return '雄性'
+  if (sex === 'female') return '雌性'
+  if (sex === 'unknown') return '性别未知'
+  return ''
+}
+
+module.exports = {
+  getGeneTagsText: getGeneTagsText,
+  getSexText: getSexText
+}

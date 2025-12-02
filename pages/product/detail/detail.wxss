@@ -1,6 +1,15 @@
 /* pages/product/detail/detail.wxss */
 .container {
   padding-bottom: 120rpx;
+  background-color: #f5f5f5;
+}
+
+.card {
+  width: 100%;
+  background-color: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
 }
 
 .gallery {
@@ -20,7 +29,7 @@
 }
 
 .product-info {
-  margin: 20rpx;
+  /* margin 已在 .card 中统一处理 */
 }
 
 .price-box {
@@ -48,14 +57,73 @@
   line-height: 1.5;
 }
 
+/* Gene Tags Section - 着重展示 */
+.gene-tags-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf3 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 24rpx 0;
+  border-left: 6rpx solid #667eea;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.gene-tags-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.gene-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.gene-tag-item {
+  padding: 12rpx 24rpx;
+  border: 2rpx solid #667eea;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #667eea;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.15);
+  letter-spacing: 1rpx;
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;
   gap: 10rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tag {
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.tag-primary {
+  background-color: #e8f4fd;
+  color: #3b9eff;
+}
+
+.tag-info {
+  background-color: #f0f9ff;
+  color: #0ea5e9;
 }
 
 .description {
-  margin: 20rpx;
+  /* margin 已在 .card 中统一处理 */
 }
 
 .section-title {
@@ -69,10 +137,12 @@
   line-height: 1.8;
   color: #666;
   white-space: pre-wrap;
+  width: 100%;
+  word-break: break-all;
 }
 
 .seller {
-  margin: 20rpx;
+  /* margin 已在 .card 中统一处理 */
 }
 
 .seller-info {

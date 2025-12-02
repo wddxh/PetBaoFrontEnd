@@ -1,4 +1,6 @@
 <!--pages/product/list/list.wxml-->
+<wxs module="geneTags" src="/utils/gene-tags.wxs"></wxs>
+
 <view class="container">
   <!-- Search Bar -->
   <view class="search-bar">
@@ -12,8 +14,11 @@
       <view class="product-info">
         <view class="product-title">{{item.title}}</view>
         <view class="product-meta">
-          <text class="tag tag-info">{{item.species}}</text>
-          <text class="tag tag-primary" wx:if="{{item.morph}}">{{item.morph}}</text>
+          <text class="tag tag-category">{{item.category_name}}</text>
+          <text class="tag tag-info">{{item.species_name || item.species}}</text>
+          <text class="tag tag-warning" wx:if="{{item.sex && item.sex != 'unknown'}}">{{geneTags.getSexText(item.sex)}}</text>
+          <text class="tag tag-success" wx:if="{{item.age}}">{{item.age}}</text>
+          <text class="tag tag-primary" wx:if="{{item.gene_tags && item.gene_tags.length > 0}}">{{geneTags.getGeneTagsText(item.gene_tags)}}</text>
         </view>
         <view class="product-footer">
           <text class="product-price">¥{{item.price}}</text>

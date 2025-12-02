@@ -105,7 +105,8 @@ App({
         },
         data: data,
         success: res => {
-          if (res.statusCode === 200) {
+          // 2xx 状态码都认为是成功
+          if (res.statusCode >= 200 && res.statusCode < 300) {
             resolve(res.data)
           } else if (res.statusCode === 401) {
             // 未授权，需要重新登录

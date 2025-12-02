@@ -57,6 +57,37 @@
 
 .product-meta {
   margin-bottom: 10rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  font-size: 22rpx;
+  border-radius: 6rpx;
+  color: #fff;
+}
+
+.tag-category {
+  background-color: #667eea;
+}
+
+.tag-info {
+  background-color: #48c9b0;
+}
+
+.tag-warning {
+  background-color: #f093fb;
+}
+
+.tag-success {
+  background-color: #4facfe;
+}
+
+.tag-primary {
+  background-color: #ff8c42;
 }
 
 .product-footer {
